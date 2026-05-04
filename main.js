@@ -17,9 +17,8 @@ gsap.ticker.add((time) => {
 });
 gsap.ticker.lagSmoothing(0);
 
-// 2. Preloader & Rotating Words
+// 2. Preloader & Logo Animation
 function initLoader() {
-  const words = document.querySelectorAll('.word');
   const percentage = document.querySelector('.loader-percentage');
   let count = 0;
 
@@ -29,26 +28,23 @@ function initLoader() {
     if (count >= 100) clearInterval(countInterval);
   }, 15);
 
-  const wordTl = gsap.timeline({ repeat: -1 });
-  wordTl.to('.loader-words', {
-    y: '-2.5rem',
-    duration: 0.5,
-    delay: 0.5,
-    ease: 'expo.inOut'
-  })
-  .to('.loader-words', {
-    y: '-5rem',
-    duration: 0.5,
-    delay: 0.5,
-    ease: 'expo.inOut'
-  })
-  .to('.loader-words', {
-    y: '-7.5rem',
-    duration: 0.5,
-    delay: 0.5,
-    ease: 'expo.inOut'
+  // Animate Logo
+  gsap.to('.loader-logo', {
+    opacity: 1,
+    scale: 1,
+    duration: 1,
+    ease: 'expo.out'
   });
 
+  // Add a subtle breathing effect to logo
+  const logoTl = gsap.timeline({ repeat: -1, yoyo: true });
+  logoTl.to('.loader-logo', {
+    scale: 1.05,
+    duration: 1.5,
+    ease: 'sine.inOut'
+  });
+
+  // Outro
   gsap.to('#loader', {
     yPercent: -100,
     duration: 1.5,
@@ -56,7 +52,7 @@ function initLoader() {
     ease: 'expo.inOut',
     onComplete: () => {
       initHero();
-      wordTl.kill();
+      logoTl.kill();
       ScrollTrigger.refresh();
     }
   });
@@ -357,6 +353,9 @@ const floatingImgWrapper = document.querySelector('.floating-img');
 const floatingImg = floatingImgWrapper?.querySelector('img');
 
 if (standardRows.length && floatingImgWrapper) {
+  // Set initial centering and scale so it doesn't jump
+  gsap.set(floatingImgWrapper, { xPercent: -50, yPercent: -50, scale: 0.8 });
+
   window.addEventListener('mousemove', (e) => {
     gsap.to(floatingImgWrapper, {
       x: e.clientX,
@@ -372,11 +371,13 @@ if (standardRows.length && floatingImgWrapper) {
       if (imgSrc) {
         floatingImg.src = imgSrc;
         floatingImgWrapper.classList.add('is-active');
+        gsap.to(floatingImgWrapper, { scale: 1, duration: 0.4, ease: 'back.out(1.5)' });
       }
     });
 
     row.addEventListener('mouseleave', () => {
       floatingImgWrapper.classList.remove('is-active');
+      gsap.to(floatingImgWrapper, { scale: 0.8, duration: 0.4, ease: 'power3.out' });
     });
   });
 }

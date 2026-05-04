@@ -48,14 +48,12 @@ body {
 }
 
 .loader-content { text-align: center; }
-.loader-words { height: 2.5rem; overflow: hidden; margin-bottom: 1rem; }
-.word {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: 0.3em;
-  height: 2.5rem;
-  line-height: 2.5rem;
+.loader-logo {
+  height: 3.5rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: scale(0.9);
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
 }
 .loader-percentage { font-size: 0.8rem; font-weight: 600; opacity: 0.5; }
 
@@ -624,15 +622,32 @@ footer {
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px);
-  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.2, 1, 0.3, 1), visibility 0.4s;
+  transition: opacity 0.4s cubic-bezier(0.2, 1, 0.3, 1), visibility 0.4s;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Floating Hover Image */
+.floating-img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 25vw;
+  height: 35vh;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: opacity 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.floating-img.is-active {
+  opacity: 1;
 }
 
 .scroll-to-top.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
 }
 
 .progress-circle {
