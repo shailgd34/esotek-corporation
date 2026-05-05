@@ -168,9 +168,12 @@ function initAnims() {
     });
   }
 
-  // Standards Hover
   const standards = document.querySelectorAll('.standard-row');
   const floatingImg = document.querySelector('.floating-img');
+  if (floatingImg) {
+    gsap.set(floatingImg, { xPercent: -50, yPercent: -50 });
+  }
+
   standards.forEach(row => {
     row.addEventListener('mouseenter', () => {
       const img = row.getAttribute('data-image');
@@ -180,11 +183,57 @@ function initAnims() {
       }
     });
     row.addEventListener('mousemove', (e) => {
-      gsap.to(floatingImg, { x: e.clientX + 20, y: e.clientY + 20, duration: 0.3 });
+      gsap.to(floatingImg, { 
+        x: e.clientX, 
+        y: e.clientY, 
+        duration: 0.6,
+        ease: 'power3.out'
+      });
     });
     row.addEventListener('mouseleave', () => floatingImg.classList.remove('is-active'));
   });
 
+  function initAccordion() {
+    const items = document.querySelectorAll('.accordion-item');
+    items.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      header.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        items.forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+        
+        // Refresh ScrollTrigger as the page height might have changed
+        setTimeout(() => ScrollTrigger.refresh(), 600);
+      });
+    });
+  }
+
+  function initScrollToTop() {
+    const btn = document.querySelector('.scroll-to-top');
+    const path = document.querySelector('.progress-bar');
+    if (!btn || !path) return;
+
+    const pathLength = path.getTotalLength();
+    path.style.strokeDasharray = `${pathLength} ${pathLength}`;
+    path.style.strokeDashoffset = pathLength;
+
+    window.addEventListener('scroll', () => {
+      const scroll = window.pageYOffset;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = pathLength - (scroll * pathLength) / height;
+      path.style.strokeDashoffset = progress;
+
+      if (scroll > 400) btn.classList.add('is-visible');
+      else btn.classList.remove('is-visible');
+    });
+
+    btn.addEventListener('click', () => {
+      lenis.scrollTo(0);
+    });
+  }
+
+  initScrollToTop();
+  initAccordion();
   initCarousels();
 }
 
